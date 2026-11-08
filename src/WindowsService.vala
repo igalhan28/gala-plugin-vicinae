@@ -122,7 +122,8 @@ public class Gala.Plugins.Vicinae.WindowsService : Object {
 
             unowned var focus_window = display.focus_window;
             if (focus_window != null) {
-                if (!Utils.is_launcher_window (focus_window)) {
+                // only app windows: panels, the dock and the launcher are not paste targets
+                if (is_listed (focus_window)) {
                     previous_focus_id = focus_window.get_id ();
                 }
 
